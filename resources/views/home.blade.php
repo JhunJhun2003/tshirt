@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css">
+ <link rel="stylesheet" href="{{ url('forecommercedisign/home.css') }}">
 </head>
 <body>
   <header id="header">
@@ -20,8 +20,36 @@
     </nav>
     <div class="header-right">
       <div class="auth-links">
-        <a href="signup.html" class="signup-btn">Sign up</a>
-        <a href="login.html">Sign in</a>
+        {{-- <a href="signup.html" class="signup-btn">Sign up</a> --}}
+        {{-- <a href="login.html">Sign in</a> --}}
+         @if (Route::has('login'))
+                <nav class="flex items-center justify-end gap-4">
+                    @auth
+                        <a
+                            href="{{ url('/dashboard') }}"
+                            class="signup-btn"
+                        >
+                            Dashboard
+                        </a>
+                    @else
+                        <a
+                            href="{{ route('login') }}"
+                            class="signup-btn"
+                        >
+                            Log in
+                        </a>
+
+                        @if (Route::has('register'))
+                            <a
+                                href="{{ route('register') }}"
+                                class="signup-btn"
+                            >
+                                Register
+                            </a>
+                        @endif
+                    @endauth
+                </nav>
+            @endif
       </div>
     </div>
   </header>
