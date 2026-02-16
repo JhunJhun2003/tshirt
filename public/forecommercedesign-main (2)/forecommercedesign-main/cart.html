@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — Threads T-Shirt Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+  <header id="header">
+    <a href="home.html" class="logo">Threads</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="nav" aria-hidden="true">
+      
+    </nav>
+    <a href="cart.html" class="cart-btn" aria-label="Cart">Cart (3)</a>
+  </header>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="home.html">Home</a><span>/</span>
+      <a href="productlist.html">Shop</a><span>/</span>
+      <span>Cart</span>
+    </nav>
+
+    <h1 class="page-title">Your cart</h1>
+    <a href="productlist.html" class="back-link">← Continue shopping</a>
+
+    <div class="cart-items">
+      <div class="cart-row">
+        <div class="thumb">👕</div>
+        <div class="detail">
+          <h3>Essential Crew</h3>
+          <span class="meta">Size: M · Black</span>
+        </div>
+        <div class="price">$28</div>
+        <div class="qty-wrap">
+          <button type="button" aria-label="Decrease">−</button>
+          <span>1</span>
+          <button type="button" aria-label="Increase">+</button>
+        </div>
+        <button type="button" class="remove" aria-label="Remove item">Remove</button>
+      </div>
+      <div class="cart-row">
+        <div class="thumb">👕</div>
+        <div class="detail">
+          <h3>Oversized Box Tee</h3>
+          <span class="meta">Size: L · White</span>
+        </div>
+        <div class="price">$34</div>
+        <div class="qty-wrap">
+          <button type="button" aria-label="Decrease">−</button>
+          <span>2</span>
+          <button type="button" aria-label="Increase">+</button>
+        </div>
+        <button type="button" class="remove" aria-label="Remove item">Remove</button>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="row"><span>Subtotal</span><span>$96</span></div>
+      <div class="row"><span>Shipping</span><span>Calculated at checkout</span></div>
+      <div class="row total"><span>Total</span><span class="val">$96</span></div>
+      <a href="checkout.html" class="cta" style="margin-top: 1.25rem;">Proceed to checkout</a>
+      <a href="productlist.html" class="cta secondary">Continue shopping</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© Threads. Quality tees, no fluff.</p>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const nav = document.getElementById('nav');
+    const menuToggle = document.getElementById('menuToggle');
+    const navOverlay = document.getElementById('navOverlay');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 80));
+    function openMenu() {
+      nav.classList.add('open'); navOverlay.classList.add('open');
+      nav.setAttribute('aria-hidden', 'false');
+      menuToggle.setAttribute('aria-label', 'Close menu');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.textContent = '✕';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      nav.classList.remove('open'); navOverlay.classList.remove('open');
+      nav.setAttribute('aria-hidden', 'true');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+      document.body.style.overflow = '';
+    }
+    menuToggle.addEventListener('click', () => nav.classList.contains('open') ? closeMenu() : openMenu());
+    navOverlay.addEventListener('click', closeMenu);
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Threads T-Shirt Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="productlist.css">
+</head>
+<body>
+  <header id="header">
+    <a href="home.html" class="logo">Threads</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="nav" aria-hidden="true">
+      
+    </nav>
+     <a href="cart.html" class="cart-btn" aria-label="Cart">Cart (0)</a>
+  </header>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="home.html">Home</a><span>/</span>
+      <span>Shop</span>
+    </nav>
+
+    <h1 class="page-title">All tees</h1>
+
+    <div class="toolbar">
+      <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false">
+        Filters
+      </button>
+      <div class="sort-wrap">
+        <input type="text"  id="sort" aria-label="Search products" placeholder="Search products...">
+      </div>
+    </div>
+
+    <div class="listing-wrap">
+      <aside class="filters" id="filters">
+        <h3>Category</h3>
+        <ul>
+          <li><a href="#">All tees</a></li>
+          <li><a href="#">Classic</a></li>
+          <li><a href="#">Oversized</a></li>
+          <li><a href="#">Graphic</a></li>
+          <li><a href="#">Limited edition</a></li>
+        </ul>
+        
+      </aside>
+
+      <div class="products">
+        <a href="#" class="product-card">
+          <div class="product-image"><span>👕</span></div>
+          <div class="product-info">
+            <h3>Essential Crew</h3>
+            <h4>Gsm-240</h4>
+            <span class="price">$28</span>
+          </div>
+        </a>
+        <a href="#" class="product-card">
+          <div class="product-image">
+            <span class="product-badge">New</span>
+            <span>👕</span>
+          </div>
+          <div class="product-info">
+            <h3>Oversized Box Tee</h3>
+            <h4>Gsm-240</h4>
+            <span class="price">$34</span>
+          </div>
+        </a>
+        <a href="#" class="product-card">
+          <div class="product-image"><span>👕</span></div>
+          <div class="product-info">
+            <h3>Stripe Classic</h3>
+            <h4>Gsm-240</h4>
+            <span class="price">$32</span>
+          </div>
+        </a>
+        <a href="#" class="product-card">
+          <div class="product-image"><span>👕</span></div>
+          <div class="product-info">
+            <h3>Heavy Cotton</h3>
+            <h4>Gsm-240</h4>
+            <span class="price">$36</span>
+          </div>
+        </a>
+        <a href="#" class="product-card">
+          <div class="product-image"><span>👕</span></div>
+          <div class="product-info">
+            <h3>V-Neck Essential</h3>
+            <h4>Gsm-240</h4>
+            <span class="price">$26</span>
+          </div>
+        </a>
+        <a href="#" class="product-card">
+          <div class="product-image"><span>👕</span></div>
+          <div class="product-info">
+            <h3>Pocket Tee</h3>
+            <h4>Gsm-240</h4>
+            <span class="price">$30</span>
+          </div>
+        </a>
+        <a href="#" class="product-card">
+          <div class="product-image">
+            <span class="product-badge">New</span>
+            <span>👕</span>
+          </div>
+          <div class="product-info">
+            <h3>Organic Cotton</h3>
+            <h4>Gsm-240</h4>
+            <span class="price">$38</span>
+          </div>
+        </a>
+        <a href="#" class="product-card">
+          <div class="product-image"><span>👕</span></div>
+          <div class="product-info">
+            <h3>Minimal Logo</h3>
+            <h4>Gsm-240</h4>
+            <span class="price">$32</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <nav class="pagination" aria-label="Pagination">
+      <span class="current" aria-current="page">1</span>
+      <a href="#">2</a>
+      <a href="#">Next</a>
+    </nav>
+
+    <footer>
+      <p>© Threads. Quality tees, no fluff.</p>
+    </footer>
+  </main>
+
+  <script>
+    const header = document.getElementById('header');
+    const nav = document.getElementById('nav');
+    const menuToggle = document.getElementById('menuToggle');
+    const navOverlay = document.getElementById('navOverlay');
+    const filterToggle = document.getElementById('filterToggle');
+    const filters = document.getElementById('filters');
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    function openMenu() {
+      nav.classList.add('open');
+      navOverlay.classList.add('open');
+      nav.setAttribute('aria-hidden', 'false');
+      menuToggle.setAttribute('aria-label', 'Close menu');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.textContent = '✕';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      nav.classList.remove('open');
+      navOverlay.classList.remove('open');
+      nav.setAttribute('aria-hidden', 'true');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+      document.body.style.overflow = '';
+    }
+
+    menuToggle.addEventListener('click', () => {
+      if (nav.classList.contains('open')) closeMenu();
+      else openMenu();
+    });
+    navOverlay.addEventListener('click', closeMenu);
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+    if (filterToggle && filters) {
+      filterToggle.addEventListener('click', () => {
+        const open = filters.classList.toggle('open');
+        filterToggle.setAttribute('aria-expanded', open);
+        if (open) {
+          const overlay = document.createElement('div');
+          overlay.className = 'nav-overlay filters-overlay';
+          overlay.setAttribute('aria-hidden', 'true');
+          overlay.addEventListener('click', () => {
+            filters.classList.remove('open');
+            filterToggle.setAttribute('aria-expanded', 'false');
+            overlay.remove();
+          });
+          document.body.appendChild(overlay);
+          setTimeout(() => overlay.classList.add('open'), 10);
+        } else {
+          const overlay = document.querySelector('.filters-overlay');
+          if (overlay) overlay.remove();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

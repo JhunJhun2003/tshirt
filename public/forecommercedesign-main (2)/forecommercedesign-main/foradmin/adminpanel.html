@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — Threads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="adminpanel.css">
+</head>
+<body>
+  <header>
+    <a href="../home.html" class="logo">Threads <span>Admin</span></a>
+    <a href="../home.html" class="back-link">← Storefront</a>
+  </header>
+
+  <main>
+    <h1 class="page-title">Admin panel</h1>
+    <p style="color: var(--muted); margin-bottom: 1.5rem;">Welcome back. Manage your store from here.</p>
+
+    <div class="cards">
+      <a href="order.html" class="card">
+        <h3>Orders</h3>
+        <span class="val">24</span>
+        <p>This month</p>
+      </a>
+      <a href="product.html" class="card">
+        <h3>Products</h3>
+        <span class="val">8</span>
+        <p>T-shirts listed</p>
+      </a>
+      <a href="revenue.html" class="card">
+        <h3>Revenue</h3>
+        <span class="val">$1,240</span>
+        <p>This month</p>
+      </a>
+      <a href="customer.html" class="card">
+        <h3>Customers</h3>
+        <span class="val">156</span>
+        <p>Total accounts</p>
+      </a>
+    </div>
+
+    <div class="section-head">Recent orders</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#1001</td>
+            <td>john@example.com</td>
+            <td>$96</td>
+            <td>Shipped</td>
+          </tr>
+          <tr>
+            <td>#1000</td>
+            <td>jane@example.com</td>
+            <td>$62</td>
+            <td>Processing</td>
+          </tr>
+          <tr>
+            <td>#999</td>
+            <td>alex@example.com</td>
+            <td>$34</td>
+            <td>Delivered</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <p>© Threads Admin. Quality tees, no fluff.</p>
+  </footer>
+</body>
+</html>

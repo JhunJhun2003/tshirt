@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Threads Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+   <link rel="stylesheet" href="product.css">
+</head>
+
+<body>
+  <header>
+    <a href="adminpanel.html" class="logo">Threads <span>Admin</span></a>
+    <a href="../home.html" class="back-link">← Storefront</a>
+  </header>
+
+  <main>
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="adminpanel.html">Admin panel</a><span>/</span>
+      <span>Products</span>
+    </nav>
+    <h1 class="page-title">Products</h1>
+    <a href="adminpanel.html" class="back-panel">← Back to panel</a>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-primary" id="addProductBtn">+ Add new product</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody">
+          <tr data-id="1">
+            <td class="product-name">Essential Crew</td>
+            <td>$28</td>
+            <td>120</td>
+            <td>Active</td>
+            <td>
+              <div class="btn-group"><button type="button" class="btn btn-edit"
+                  onclick="openEditModal(1)">Edit</button><button type="button" class="btn btn-delete"
+                  onclick="openDeleteModal(1, 'Essential Crew')">Delete</button></div>
+            </td>
+          </tr>
+          <tr data-id="2">
+            <td class="product-name">Oversized Box Tee</td>
+            <td>$34</td>
+            <td>85</td>
+            <td>Active</td>
+            <td>
+              <div class="btn-group"><button type="button" class="btn btn-edit"
+                  onclick="openEditModal(2)">Edit</button><button type="button" class="btn btn-delete"
+                  onclick="openDeleteModal(2, 'Oversized Box Tee')">Delete</button></div>
+            </td>
+          </tr>
+          <tr data-id="3">
+            <td class="product-name">Stripe Classic</td>
+            <td>$32</td>
+            <td>64</td>
+            <td>Active</td>
+            <td>
+              <div class="btn-group"><button type="button" class="btn btn-edit"
+                  onclick="openEditModal(3)">Edit</button><button type="button" class="btn btn-delete"
+                  onclick="openDeleteModal(3, 'Stripe Classic')">Delete</button></div>
+            </td>
+          </tr>
+          <tr data-id="4">
+            <td class="product-name">Heavy Cotton</td>
+            <td>$36</td>
+            <td>42</td>
+            <td>Active</td>
+            <td>
+              <div class="btn-group"><button type="button" class="btn btn-edit"
+                  onclick="openEditModal(4)">Edit</button><button type="button" class="btn btn-delete"
+                  onclick="openDeleteModal(4, 'Heavy Cotton')">Delete</button></div>
+            </td>
+          </tr>
+          <tr data-id="5">
+            <td class="product-name">V-Neck Essential</td>
+            <td>$26</td>
+            <td>98</td>
+            <td>Active</td>
+            <td>
+              <div class="btn-group"><button type="button" class="btn btn-edit"
+                  onclick="openEditModal(5)">Edit</button><button type="button" class="btn btn-delete"
+                  onclick="openDeleteModal(5, 'V-Neck Essential')">Delete</button></div>
+            </td>
+          </tr>
+          <tr data-id="6">
+            <td class="product-name">Pocket Tee</td>
+            <td>$30</td>
+            <td>55</td>
+            <td>Active</td>
+            <td>
+              <div class="btn-group"><button type="button" class="btn btn-edit"
+                  onclick="openEditModal(6)">Edit</button><button type="button" class="btn btn-delete"
+                  onclick="openDeleteModal(6, 'Pocket Tee')">Delete</button></div>
+            </td>
+          </tr>
+          <tr data-id="7">
+            <td class="product-name">Organic Cotton</td>
+            <td>$38</td>
+            <td>30</td>
+            <td>Active</td>
+            <td>
+              <div class="btn-group"><button type="button" class="btn btn-edit"
+                  onclick="openEditModal(7)">Edit</button><button type="button" class="btn btn-delete"
+                  onclick="openDeleteModal(7, 'Organic Cotton')">Delete</button></div>
+            </td>
+          </tr>
+          <tr data-id="8">
+            <td class="product-name">Minimal Logo</td>
+            <td>$32</td>
+            <td>0</td>
+            <td>Out of stock</td>
+            <td>
+              <div class="btn-group"><button type="button" class="btn btn-edit"
+                  onclick="openEditModal(8)">Edit</button><button type="button" class="btn btn-delete"
+                  onclick="openDeleteModal(8, 'Minimal Logo')">Delete</button></div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Add product modal -->
+  <div class="modal-overlay" id="addModal" aria-hidden="true">
+    <div class="modal">
+      <h2>Add new product</h2>
+      <form id="addForm">
+        <div class="form-group">
+          <label for="addName">Product name</label>
+          <input type="text" id="addName" required placeholder="e.g. Classic Tee">
+        </div>
+        <div class="form-group">
+          <label class="input-label">Product Image</label>
+
+          <label for="file-upload" class="upload-area">
+
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 10V9C7 6.23858 9.23858 4 12 4C14.7614 4 17 6.23858 17 9V10C19.2091 10 21 11.7909 21 14C21 16.2091 19.2091 18 17 18H7C4.79086 18 3 16.2091 3 14C3 11.7909 4.79086 10 7 10Z"
+                  stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 10V14M12 10L9 13M12 10L15 13" stroke="#888" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <span class="upload-text">Drag and drop your image here, or click to select</span>
+
+            <span class="upload-btn">Upload Image</span>
+
+            <input type="file" id="file-upload" hidden>
+          </label>
+        </div>
+        <div class="form-group">
+          <label for="addPrice">Price ($)</label>
+          <input type="number" id="addPrice" required min="0" step="0.01" placeholder="28">
+        </div>
+        <div class="form-group">
+          <label for="addStock">Stock</label>
+          <input type="number" id="addStock" required min="0" placeholder="0">
+        </div>
+        <div class="form-group">
+          <label for="addStatus">Status</label>
+          <select id="addStatus">
+            <option value="Active">Active</option>
+            <option value="Out of stock">Out of stock</option>
+            <option value="Draft">Draft</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeAddModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit product modal -->
+  <div class="modal-overlay" id="editModal" aria-hidden="true">
+    <div class="modal">
+      <h2>Edit product</h2>
+      <form id="editForm">
+        <input type="hidden" id="editId">
+        <div class="form-group">
+          <label for="editName">Product name</label>
+          <input type="text" id="editName" required>
+        </div>
+        <div class="form-group">
+          <label class="input-label">Product Image</label>
+
+          <label for="file-upload" class="upload-area">
+
+            <div class="icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 10V9C7 6.23858 9.23858 4 12 4C14.7614 4 17 6.23858 17 9V10C19.2091 10 21 11.7909 21 14C21 16.2091 19.2091 18 17 18H7C4.79086 18 3 16.2091 3 14C3 11.7909 4.79086 10 7 10Z"
+                  stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 10V14M12 10L9 13M12 10L15 13" stroke="#888" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <span class="upload-text">Drag and drop your image here, or click to select</span>
+
+            <span class="upload-btn">Upload Image</span>
+
+            <input type="file" id="file-upload" hidden>
+          </label>
+        </div>
+        <div class="form-group">
+          <label for="editPrice">Price ($)</label>
+          <input type="number" id="editPrice" required min="0" step="0.01">
+        </div>
+        <div class="form-group">
+          <label for="editStock">Stock</label>
+          <input type="number" id="editStock" required min="0">
+        </div>
+        <div class="form-group">
+          <label for="editStatus">Status</label>
+          <select id="editStatus">
+            <option value="Active">Active</option>
+            <option value="Out of stock">Out of stock</option>
+            <option value="Draft">Draft</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete confirmation modal -->
+  <div class="modal-overlay" id="deleteModal" aria-hidden="true">
+    <div class="modal">
+      <h2>Delete product</h2>
+      <p style="color: var(--muted); margin-bottom: 1rem;">Are you sure you want to delete <strong
+          id="deleteProductName"></strong>? This cannot be undone.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" class="btn btn-delete" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© Threads Admin. Quality tees, no fluff.</p>
+  </footer>
+
+  <script>
+    const addModal = document.getElementById('addModal');
+    const editModal = document.getElementById('editModal');
+    const deleteModal = document.getElementById('deleteModal');
+    const tbody = document.getElementById('productTableBody');
+
+    document.getElementById('addProductBtn').addEventListener('click', function () {
+      addModal.classList.add('open');
+      addModal.setAttribute('aria-hidden', 'false');
+    });
+
+    function closeAddModal() {
+      addModal.classList.remove('open');
+      addModal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('addForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('addName').value.trim();
+      const sku = document.getElementById('addSku').value.trim();
+      const price = '$' + document.getElementById('addPrice').value;
+      const stock = document.getElementById('addStock').value;
+      const status = document.getElementById('addStatus').value;
+      const nextId = tbody.querySelectorAll('tr').length + 1;
+      const row = document.createElement('tr');
+      row.setAttribute('data-id', nextId);
+      row.innerHTML = '<td class="product-name">' + name + '</td><td>' + sku + '</td><td>' + price + '</td><td>' + stock + '</td><td>' + status + '</td><td><div class="btn-group"><button type="button" class="btn btn-edit" onclick="openEditModal(' + nextId + ')">Edit</button><button type="button" class="btn btn-delete" onclick="openDeleteModal(' + nextId + ', \'' + name.replace(/'/g, "\\'") + '\')">Delete</button></div></td>';
+      tbody.appendChild(row);
+      this.reset();
+      closeAddModal();
+    });
+
+    function openEditModal(id) {
+      const row = tbody.querySelector('tr[data-id="' + id + '"]');
+      if (!row) return;
+      const cells = row.querySelectorAll('td');
+      document.getElementById('editId').value = id;
+      document.getElementById('editName').value = cells[0].textContent;
+      document.getElementById('editSku').value = cells[1].textContent;
+      document.getElementById('editPrice').value = cells[2].textContent.replace('$', '');
+      document.getElementById('editStock').value = cells[3].textContent;
+      document.getElementById('editStatus').value = cells[4].textContent;
+      editModal.classList.add('open');
+      editModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeEditModal() {
+      editModal.classList.remove('open');
+      editModal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('editForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const row = tbody.querySelector('tr[data-id="' + id + '"]');
+      if (!row) return;
+      const cells = row.querySelectorAll('td');
+      cells[0].textContent = document.getElementById('editName').value.trim();
+      cells[1].textContent = document.getElementById('editSku').value.trim();
+      cells[2].textContent = '$' + document.getElementById('editPrice').value;
+      cells[3].textContent = document.getElementById('editStock').value;
+      cells[4].textContent = document.getElementById('editStatus').value;
+      closeEditModal();
+    });
+
+    let deleteTargetId = null;
+
+    function openDeleteModal(id, name) {
+      deleteTargetId = id;
+      document.getElementById('deleteProductName').textContent = name;
+      deleteModal.classList.add('open');
+      deleteModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDeleteModal() {
+      deleteModal.classList.remove('open');
+      deleteModal.setAttribute('aria-hidden', 'true');
+      deleteTargetId = null;
+    }
+
+    document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
+      if (deleteTargetId !== null) {
+        const row = tbody.querySelector('tr[data-id="' + deleteTargetId + '"]');
+        if (row) row.remove();
+        closeDeleteModal();
+      }
+    });
+
+    addModal.addEventListener('click', function (e) { if (e.target === this) closeAddModal(); });
+    editModal.addEventListener('click', function (e) { if (e.target === this) closeEditModal(); });
+    deleteModal.addEventListener('click', function (e) { if (e.target === this) closeDeleteModal(); });
+  </script>
+</body>
+
+</html>
